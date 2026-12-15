@@ -25,10 +25,28 @@ Options:
 
 At every prompt, pressing Enter picks the default, shown in capitals: `(Y/n)` means yes, `(y/N)` means no.
 
+## Updating an Existing Hotspot
+
+To update the software on a hotspot that is already set up, re-run the installer:
+
+```
+sudo ./m17-hotspot-installer.sh
+```
+
+It checks for a newer version of itself and offers to use it, then updates the dashboard and m17-gateway and offers a HAT firmware update if one is available. Your gateway settings are kept, except that *Modem / Type* is set to the HAT you select.
+
+Installers downloaded before October 6, 2026 can't update themselves. If yours is older than that, or you're not sure, download the latest one before running it. The `-O` option replaces the old copy; without it, `wget` saves the download as `m17-hotspot-installer.sh.1` and the old script would run instead.
+
+```
+wget -O m17-hotspot-installer.sh https://raw.githubusercontent.com/M17-Project/m17-hotspot-installer/refs/heads/main/m17-hotspot-installer.sh
+chmod u+x m17-hotspot-installer.sh
+sudo ./m17-hotspot-installer.sh
+```
+
 ## Features
 
 - Verifies root and OS requirements (Bookworm or Trixie, 64-bit)
-- Intended for a **fresh install** of Raspberry Pi OS Lite (64-bit), Bookworm or Trixie
+- Intended for a **fresh install** of Raspberry Pi OS Lite (64-bit), Bookworm or Trixie, for the first installation
 - Configures UART for GPIO access
 - Prompts for required reboots after system update and boot option changes
 - Installs all necessary packages via APT
@@ -42,7 +60,7 @@ At every prompt, pressing Enter picks the default, shown in capitals: `(Y/n)` me
 - Allows the dashboard to reboot and shut down the Raspberry Pi (Settings page, Device control)
 - Identifies a CC1200 or MMDVM HAT and suggests its type
 - Reads the HAT's firmware version and offers an update via stm32flash only when a newer one is available (see `-f` and `-n` above). MMDVM_HS_Hat and MMDVM_HS_Dual_Hat boards get the right firmware file automatically; for other MMDVM boards, you choose it from a list
-- Script may be re-run to update software to the latest version
+- Script may be re-run to update software to the latest version (see [Updating an Existing Hotspot](#updating-an-existing-hotspot))
 - Checks for a newer version of itself on each run and offers to use it
 
 ## Tested Hardware and OS
@@ -56,7 +74,7 @@ Other Pi models or OS versions may work but are **not officially supported**.
 
 ## Prerequisites
 
-- Fresh install of Raspberry Pi OS Bookworm or Trixie **Lite (64-bit)**
+- Fresh install of Raspberry Pi OS Bookworm or Trixie **Lite (64-bit)** (for the first installation; to update, see [Updating an Existing Hotspot](#updating-an-existing-hotspot))
 - Raspberry Pi with internet access
 - CC1200, SX1255 or MMDVM HAT connected
 - Run the script as **root**
